@@ -439,6 +439,8 @@
       font-weight: 700;
       color: var(--text-sub);
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .env-grid {
@@ -652,11 +654,18 @@
     }
 
     /* 현장 변수 및 할인 버튼 */
+    .sub-label-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 14px 0 7px;
+    }
+
     .section-sub-label {
       font-size: 12px;
       font-weight: 800;
       color: var(--text-sub);
-      margin: 12px 0 7px;
     }
 
     .quick-adj-grid {
@@ -664,6 +673,18 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 6px;
       margin-bottom: 8px;
+    }
+
+    .quick-adj-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 12px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-canvas);
+      border: 1px dashed var(--border-mid);
+      border-radius: 9px;
     }
 
     .quick-adj-btn {
@@ -693,10 +714,72 @@
       font-weight: 800;
     }
 
-    .custom-adj-form {
+    /* 직접 입력 (모바일 할인(-)/추가(+) 토글 + 원터치 목록 저장) */
+    .custom-adj-box {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-light);
+      border-radius: 11px;
+      padding: 9px;
+      margin-bottom: 8px;
+    }
+
+    .custom-adj-row {
       display: flex;
       gap: 6px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
+    }
+
+    .custom-adj-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .sign-toggle {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-mid);
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .sign-btn {
+      border: none;
+      background: transparent;
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-sub);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .sign-btn.active-minus {
+      background: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    .sign-btn.active-plus {
+      background: var(--gold);
+      color: #FFFFFF;
+    }
+
+    .custom-save-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+
+    .custom-save-check input {
+      width: 14px;
+      height: 14px;
+      accent-color: var(--emerald);
     }
 
     .text-input {
@@ -712,12 +795,16 @@
       outline: none;
     }
 
+    .text-input:focus {
+      border-color: var(--emerald);
+    }
+
     .add-btn {
       background: var(--charcoal);
       color: #FFFFFF;
       border: none;
       border-radius: 9px;
-      padding: 0 12px;
+      padding: 0 13px;
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
@@ -735,11 +822,31 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
       background: var(--bg-subtle);
       border-radius: 8px;
       padding: 7px 10px;
       font-size: 12.5px;
       font-weight: 700;
+    }
+
+    .adj-chip-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .chip-pin-btn {
+      border: 1px solid var(--emerald-border);
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     /* 합계 보드 */
@@ -934,6 +1041,7 @@
       font-weight: 700;
       color: var(--text-sub);
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .cfg-tab.active {
@@ -1063,6 +1171,116 @@
       font-family: inherit;
       color: var(--text-main);
       outline: none;
+    }
+
+    /* 출장·할인 목록 편집 카드 */
+    .quick-cfg-card {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-light);
+      border-radius: 11px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+
+    .quick-cfg-top {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 7px;
+    }
+
+    .quick-cfg-bottom {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .quick-move-btn {
+      border: 1px solid var(--border-mid);
+      background: var(--bg-card);
+      border-radius: 7px;
+      width: 28px;
+      height: 30px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-sub);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .quick-move-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .quick-del-btn {
+      border: 1px solid #FECACA;
+      background: var(--red-bg);
+      color: var(--red);
+      border-radius: 7px;
+      padding: 0 8px;
+      height: 30px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .quick-grp-select {
+      border: 1px solid var(--border-mid);
+      background: var(--bg-card);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .quick-won-preview {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--emerald);
+      margin-left: auto;
+    }
+
+    .quick-won-preview.plus {
+      color: var(--gold);
+    }
+
+    .quick-add-row-btn {
+      width: 100%;
+      margin-top: 2px;
+      border: 1.5px dashed var(--border-mid);
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .quick-reset-btn {
+      width: 100%;
+      margin-top: 8px;
+      border: 1px solid var(--border-mid);
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quick-reset-btn.armed {
+      background: var(--red-bg);
+      border-color: #FCA5A5;
+      color: var(--red);
+      font-weight: 800;
     }
 
     .cfg-save-btn {
@@ -1238,13 +1456,28 @@
 
         <div id="calcListWrap"></div>
 
-        <div class="section-sub-label">현장 변수 · 출장비 · 할인 원터치 반영 (만원 단위)</div>
+        <div class="sub-label-head">
+          <span class="section-sub-label">현장 변수 · 출장비 · 할인 원터치 반영 (만원 단위)</span>
+          <button type="button" class="env-cfg-link" onclick="openSettings('quick')">목록 설정</button>
+        </div>
         <div class="quick-adj-grid" id="quickAdjGrid"></div>
 
-        <div class="custom-adj-form">
-          <input id="customAdjLabel" class="text-input" type="text" placeholder="직접 입력 (예: 지인 소개 할인)" />
-          <input id="customAdjVal" class="text-input" type="number" step="0.5" placeholder="-5 또는 +5" style="max-width:96px; text-align:center;" />
-          <button type="button" class="add-btn" onclick="addCustomAdj()">추가</button>
+        <div class="custom-adj-box">
+          <div class="custom-adj-row">
+            <input id="customAdjLabel" class="text-input" type="text" placeholder="직접 입력 (예: 5바닥패키지, 지인 소개 할인)" />
+          </div>
+          <div class="custom-adj-row">
+            <div class="sign-toggle">
+              <button type="button" id="customSignMinus" class="sign-btn active-minus" onclick="setCustomAdjSign(-1)">할인(-)</button>
+              <button type="button" id="customSignPlus" class="sign-btn" onclick="setCustomAdjSign(1)">추가(+)</button>
+            </div>
+            <input id="customAdjVal" class="text-input" type="number" inputmode="decimal" step="0.5" min="0" placeholder="금액(만)" style="text-align:center;" onkeydown="if(event.key==='Enter') addCustomAdj();" />
+            <button type="button" class="add-btn" onclick="addCustomAdj()">추가</button>
+          </div>
+          <label class="custom-save-check">
+            <input id="customAdjSavePreset" type="checkbox" />
+            <span>위 원터치 버튼 목록에도 영구 저장</span>
+          </label>
         </div>
 
         <div id="adjChipList" class="adj-chip-list"></div>
@@ -1327,6 +1560,7 @@
         <button type="button" class="cfg-tab" data-ctab="silicone" onclick="switchCfgTab('silicone')">04 실리콘</button>
         <button type="button" class="cfg-tab" data-ctab="env" onclick="switchCfgTab('env')">거주환경</button>
         <button type="button" class="cfg-tab" data-ctab="pyeong" onclick="switchCfgTab('pyeong')">평수별</button>
+        <button type="button" class="cfg-tab" data-ctab="quick" onclick="switchCfgTab('quick')">출장·할인</button>
         <button type="button" class="cfg-tab" data-ctab="security" onclick="switchCfgTab('security')">보안·백업</button>
       </div>
 
@@ -1444,12 +1678,19 @@
       }
     };
 
-    const QUICK_ADJ_PRESETS = [
-      { id: 'bundle5', label: '올인원 동시 시공 할인', amount: -5 },
-      { id: 'bundle10', label: '올인원 동시 시공 할인', amount: -10 },
-      { id: 'travel2', label: '시외 출장비 (양산·김해)', amount: 2 },
-      { id: 'travel3', label: '시외 출장비 (창원·울산·밀양)', amount: 3 }
+    /* 출장·할인 원터치 기본 4종 (설정에서 자유 변경 가능) */
+    const DEFAULT_QUICK_ADJS = [
+      { id: 'bundle5', label: '올인원 동시 시공 할인', amount: -5, group: 'bundle' },
+      { id: 'bundle10', label: '올인원 동시 시공 할인', amount: -10, group: 'bundle' },
+      { id: 'travel2', label: '시외 출장비 (양산·김해)', amount: 2, group: 'travel' },
+      { id: 'travel3', label: '시외 출장비 (창원·울산·밀양)', amount: 3, group: 'travel' }
     ];
+
+    function createDefaultQuickAdjs() {
+      return DEFAULT_QUICK_ADJS.map(function (item) {
+        return { id: item.id, label: item.label, amount: item.amount, group: item.group || '' };
+      });
+    }
 
     function createEmptyPrices() {
       const p = { grout: {}, screen: {}, coating: {}, silicone: {} };
@@ -1486,7 +1727,8 @@
       envDupMode: 'sum',
       envScope: 'once',
       pyeongPrices: createEmptyPyeongPrices(),
-      pyeongScope: 'once'
+      pyeongScope: 'once',
+      quickAdjs: createDefaultQuickAdjs()
     };
 
     const appState = {
@@ -1501,11 +1743,30 @@
       items: [],
       quickAdjIds: [],
       customAdjs: [],
+      customAdjSign: -1,
       replyMode: 'confirmed',
       priceView: 'item',
       cfgTab: 'grout',
       smsCollapsed: false
     };
+
+    let quickCfgDraft = [];
+    let quickResetArmed = false;
+
+    function sanitizeQuickAdjList(list) {
+      if (!Array.isArray(list)) return createDefaultQuickAdjs();
+      const out = [];
+      list.forEach(function (row, idx) {
+        if (!row || typeof row !== 'object') return;
+        const label = String(row.label || '').trim();
+        const amt = Number(row.amount);
+        if (!label || isNaN(amt) || amt === 0) return;
+        const id = String(row.id || ('q_' + idx + '_' + Date.now())).replace(/[^a-zA-Z0-9_-]/g, '');
+        const grp = (row.group === 'bundle' || row.group === 'travel' || row.group === 'pkg') ? row.group : '';
+        out.push({ id: id || ('q_' + idx), label: label, amount: round1(amt), group: grp });
+      });
+      return out;
+    }
 
     function loadOwnerCfg() {
       try {
@@ -1554,6 +1815,10 @@
             });
           }
 
+          const quickList = Array.isArray(parsed.quickAdjs)
+            ? sanitizeQuickAdjList(parsed.quickAdjs)
+            : createDefaultQuickAdjs();
+
           const savedPwStr = parsed.pw ? String(parsed.pw) : '';
           const resolvedPw = (savedPwStr.length === 8 && savedPwStr !== '00000000') ? savedPwStr : DEFAULT_PW;
 
@@ -1564,7 +1829,8 @@
             envDupMode: parsed.envDupMode === 'max' ? 'max' : 'sum',
             envScope: parsed.envScope === 'per_service' ? 'per_service' : 'once',
             pyeongPrices: pyBase,
-            pyeongScope: parsed.pyeongScope === 'per_service' ? 'per_service' : 'once'
+            pyeongScope: parsed.pyeongScope === 'per_service' ? 'per_service' : 'once',
+            quickAdjs: quickList
           };
         }
       } catch (e) {}
@@ -2136,26 +2402,26 @@
 
           html += '<div class="calc-row' + (isZero ? ' need-price' : '') + '">' +
             '<div class="calc-row-top">' +
-              '<div>' +
-                '<div class="calc-name">' + escapeHtml(titleText) + '</div>' +
-                '<div class="calc-meta-tags">' +
-                  (matLabel ? '<span class="tag-pill">' + escapeHtml(matLabel) + '</span>' : '') +
-                  (isZero ? '<span class="tag-pill warn">금액 확인 필요</span>' : '') +
-                '</div>' +
-              '</div>' +
-              '<button type="button" class="row-del-btn" onclick="deleteItem(\'' + it.id + '\')">삭제</button>' +
+            '<div>' +
+            '<div class="calc-name">' + escapeHtml(titleText) + '</div>' +
+            '<div class="calc-meta-tags">' +
+            (matLabel ? '<span class="tag-pill">' + escapeHtml(matLabel) + '</span>' : '') +
+            (isZero ? '<span class="tag-pill warn">금액 확인 필요</span>' : '') +
+            '</div>' +
+            '</div>' +
+            '<button type="button" class="row-del-btn" onclick="deleteItem(\'' + it.id + '\')">삭제</button>' +
             '</div>' +
             '<div class="price-control-row">' +
-              '<div class="price-input-wrap">' +
-                '<input class="price-input" type="number" step="0.5" min="0" value="' + it.price + '" oninput="setItemPrice(\'' + it.id + '\', this.value)" />' +
-                '<span class="price-unit">만원</span>' +
-              '</div>' +
-              '<div class="step-btn-group">' +
-                '<button type="button" class="adj-step" onclick="nudgeItemPrice(\'' + it.id + '\', -5)">-5만</button>' +
-                '<button type="button" class="adj-step" onclick="nudgeItemPrice(\'' + it.id + '\', -1)">-1만</button>' +
-                '<button type="button" class="adj-step" onclick="nudgeItemPrice(\'' + it.id + '\', 1)">+1만</button>' +
-                '<button type="button" class="adj-step" onclick="nudgeItemPrice(\'' + it.id + '\', 5)">+5만</button>' +
-              '</div>' +
+            '<div class="price-input-wrap">' +
+            '<input class="price-input" type="number" inputmode="decimal" step="0.5" min="0" value="' + it.price + '" oninput="setItemPrice(\'' + it.id + '\', this.value)" />' +
+            '<span class="price-unit">만원</span>' +
+            '</div>' +
+            '<div class="step-btn-group">' +
+            '<button type="button" class="adj-step" onclick="nudgeItemPrice(\'' + it.id + '\', -5)">-5만</button>' +
+            '<button type="button" class="adj-step" onclick="nudgeItemPrice(\'' + it.id + '\', -1)">-1만</button>' +
+            '<button type="button" class="adj-step" onclick="nudgeItemPrice(\'' + it.id + '\', 1)">+1만</button>' +
+            '<button type="button" class="adj-step" onclick="nudgeItemPrice(\'' + it.id + '\', 5)">+5만</button>' +
+            '</div>' +
             '</div>' +
             '</div>';
         });
@@ -2189,31 +2455,40 @@
       renderAll();
     }
 
+    /* 원터치 출장·할인 버튼 렌더링 및 토글 */
     function renderQuickAdjs() {
+      const grid = document.getElementById('quickAdjGrid');
+      if (!grid) return;
+      const list = ownerCfg.quickAdjs || [];
+      if (list.length === 0) {
+        grid.innerHTML = '<div class="quick-adj-empty">등록된 원터치 목록이 없습니다. 우측 목록 설정에서 추가해 주세요.</div>';
+        return;
+      }
       let html = '';
-      QUICK_ADJ_PRESETS.forEach(function (p) {
+      list.forEach(function (p) {
         const isActive = appState.quickAdjIds.indexOf(p.id) >= 0;
         const cls = isActive ? (p.amount < 0 ? ' active-minus' : ' active-plus') : '';
         const signStr = p.amount > 0 ? '+' + p.amount + '만' : p.amount + '만';
         html += '<button type="button" class="quick-adj-btn' + cls + '" onclick="toggleQuickAdj(\'' + p.id + '\')">' +
-          p.label + ' (' + signStr + ')</button>';
+          escapeHtml(p.label) + ' (' + signStr + ')</button>';
       });
-      document.getElementById('quickAdjGrid').innerHTML = html;
+      grid.innerHTML = html;
     }
 
     function toggleQuickAdj(id) {
+      const list = ownerCfg.quickAdjs || [];
+      const target = list.find(function (p) { return p.id === id; });
+      if (!target) return;
+
       const idx = appState.quickAdjIds.indexOf(id);
       if (idx >= 0) {
         appState.quickAdjIds.splice(idx, 1);
       } else {
-        if (id === 'bundle5') {
-          appState.quickAdjIds = appState.quickAdjIds.filter(function (x) { return x !== 'bundle10'; });
-        } else if (id === 'bundle10') {
-          appState.quickAdjIds = appState.quickAdjIds.filter(function (x) { return x !== 'bundle5'; });
-        } else if (id === 'travel2') {
-          appState.quickAdjIds = appState.quickAdjIds.filter(function (x) { return x !== 'travel3'; });
-        } else if (id === 'travel3') {
-          appState.quickAdjIds = appState.quickAdjIds.filter(function (x) { return x !== 'travel2'; });
+        if (target.group) {
+          appState.quickAdjIds = appState.quickAdjIds.filter(function (activeId) {
+            const other = list.find(function (p) { return p.id === activeId; });
+            return !other || other.group !== target.group;
+          });
         }
         appState.quickAdjIds.push(id);
       }
@@ -2222,21 +2497,77 @@
       rebuildReplyText(true);
     }
 
+    /* 직접 입력 부호 토글 (모바일 - 입력 문제 해결) */
+    function setCustomAdjSign(sign) {
+      appState.customAdjSign = sign > 0 ? 1 : -1;
+      const minusBtn = document.getElementById('customSignMinus');
+      const plusBtn = document.getElementById('customSignPlus');
+      if (minusBtn && plusBtn) {
+        minusBtn.classList.toggle('active-minus', appState.customAdjSign < 0);
+        plusBtn.classList.toggle('active-plus', appState.customAdjSign > 0);
+      }
+    }
+
     function addCustomAdj() {
       const labelEl = document.getElementById('customAdjLabel');
       const valEl = document.getElementById('customAdjVal');
+      const saveChk = document.getElementById('customAdjSavePreset');
       const label = (labelEl.value || '').trim();
-      const amount = parseFloat(valEl.value);
-      if (!label || isNaN(amount) || amount === 0) {
+      const rawAmount = parseFloat(valEl.value);
+      if (!label || isNaN(rawAmount) || rawAmount === 0) {
         showToast('항목명과 금액(만원)을 입력해 주세요');
         return;
       }
-      appState.customAdjs.push({ label: label, amount: round1(amount) });
+      const signedAmount = rawAmount < 0
+        ? round1(rawAmount)
+        : round1(Math.abs(rawAmount) * appState.customAdjSign);
+
+      if (saveChk && saveChk.checked) {
+        const newId = 'q_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+        ownerCfg.quickAdjs.push({
+          id: newId,
+          label: label,
+          amount: signedAmount,
+          group: ''
+        });
+        saveOwnerCfg();
+        appState.quickAdjIds.push(newId);
+        saveChk.checked = false;
+        labelEl.value = '';
+        valEl.value = '';
+        renderQuickAdjs();
+        renderTotals();
+        rebuildReplyText(true);
+        showToast('원터치 버튼 목록에 저장되고 바로 반영되었습니다');
+        return;
+      }
+
+      appState.customAdjs.push({ label: label, amount: signedAmount });
       labelEl.value = '';
       valEl.value = '';
       renderAdjChips();
       renderTotals();
       rebuildReplyText(true);
+    }
+
+    function promoteCustomAdjToPreset(idx) {
+      const target = appState.customAdjs[idx];
+      if (!target) return;
+      const newId = 'q_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+      ownerCfg.quickAdjs.push({
+        id: newId,
+        label: target.label,
+        amount: target.amount,
+        group: ''
+      });
+      saveOwnerCfg();
+      appState.customAdjs.splice(idx, 1);
+      appState.quickAdjIds.push(newId);
+      renderQuickAdjs();
+      renderAdjChips();
+      renderTotals();
+      rebuildReplyText(true);
+      showToast('위 원터치 버튼 목록에 영구 저장되었습니다');
     }
 
     function removeCustomAdj(idx) {
@@ -2257,7 +2588,10 @@
         const sign = a.amount > 0 ? '+' : '';
         html += '<div class="adj-chip-row">' +
           '<span>' + escapeHtml(a.label) + ' (' + sign + formatWonText(a.amount) + ')</span>' +
+          '<div class="adj-chip-actions">' +
+          '<button type="button" class="chip-pin-btn" onclick="promoteCustomAdjToPreset(' + idx + ')">목록 저장</button>' +
           '<button type="button" class="row-del-btn" onclick="removeCustomAdj(' + idx + ')">삭제</button>' +
+          '</div>' +
           '</div>';
       });
       wrap.innerHTML = html;
@@ -2343,8 +2677,9 @@
 
       let adj = 0;
       const activeAdjs = [];
+      const presets = ownerCfg.quickAdjs || [];
       appState.quickAdjIds.forEach(function (id) {
-        const found = QUICK_ADJ_PRESETS.find(function (p) { return p.id === id; });
+        const found = presets.find(function (p) { return p.id === id; });
         if (found) {
           adj += found.amount;
           activeAdjs.push({ label: found.label, amount: found.amount });
@@ -2468,17 +2803,17 @@
 
         if (isValue) {
           if (svc === 'grout') {
-            lines.push('  백시멘트 깊은 ㄷ자 시공 제거 후 정품 자재 정석 마감 기준');
+            lines.push(' 백시멘트 깊은 ㄷ자 시공 제거 후 정품 자재 정석 마감 기준');
             const hasStar = list.some(function (x) { return x.mat === '스타라이크 프로'; });
             const hasTone = list.some(function (x) { return x.mat === '아스팍톤'; });
-            if (hasStar) lines.push('  이태리 리토콜사 항균 내장 스타라이크 프로 정품 적용');
-            if (hasTone) lines.push('  크린파파 특허 무광무펄 아스팍톤 정품 적용');
+            if (hasStar) lines.push(' 이태리 리토콜사 항균 내장 스타라이크 프로 정품 적용');
+            if (hasTone) lines.push(' 크린파파 특허 무광무펄 아스팍톤 정품 적용');
           } else if (svc === 'screen') {
-            lines.push('  교체된 방충망 물구멍 스티커 및 모헤어 교체 무상 포함');
+            lines.push(' 교체된 방충망 물구멍 스티커 및 모헤어 교체 무상 포함');
           } else if (svc === 'coating') {
-            lines.push('  일본 정품 아크바리아 700 시리즈 구역별 맞춤 코팅 적용');
+            lines.push(' 일본 정품 아크바리아 700 시리즈 구역별 맞춤 코팅 적용');
           } else if (svc === 'silicone') {
-            lines.push('  기존 오염 실리콘 완전 제거 후 항균 바이오 실리콘 정석 재시공');
+            lines.push(' 기존 오염 실리콘 완전 제거 후 항균 바이오 실리콘 정석 재시공');
           }
         }
         lines.push('');
@@ -2581,8 +2916,22 @@
     }
 
     /* 단가표 및 보안 설정 모달 */
+    function initQuickDraft() {
+      quickCfgDraft = (ownerCfg.quickAdjs || []).map(function (p) {
+        return {
+          id: p.id,
+          label: p.label,
+          sign: p.amount < 0 ? -1 : 1,
+          absVal: Math.abs(Number(p.amount) || 0),
+          group: p.group || ''
+        };
+      });
+      quickResetArmed = false;
+    }
+
     function openSettings(targetTab) {
       if (targetTab) appState.cfgTab = targetTab;
+      if (appState.cfgTab === 'quick') initQuickDraft();
       document.querySelectorAll('.cfg-tab').forEach(function (b) {
         b.classList.toggle('active', b.getAttribute('data-ctab') === appState.cfgTab);
       });
@@ -2596,6 +2945,7 @@
 
     function switchCfgTab(tab) {
       appState.cfgTab = tab;
+      if (tab === 'quick') initQuickDraft();
       document.querySelectorAll('.cfg-tab').forEach(function (b) {
         b.classList.toggle('active', b.getAttribute('data-ctab') === tab);
       });
@@ -2627,9 +2977,162 @@
       renderCfgTab();
     }
 
+    /* 출장·할인 탭 편집 핸들러 */
+    function updateQuickDraftLabel(idx, val) {
+      if (quickCfgDraft[idx]) quickCfgDraft[idx].label = val;
+    }
+
+    function updateQuickDraftSign(idx, sign) {
+      if (!quickCfgDraft[idx]) return;
+      quickCfgDraft[idx].sign = sign > 0 ? 1 : -1;
+      renderCfgTab();
+    }
+
+    function updateQuickDraftVal(idx, valStr) {
+      if (!quickCfgDraft[idx]) return;
+      const num = parseFloat(valStr);
+      const clean = isNaN(num) ? 0 : round1(Math.abs(num));
+      quickCfgDraft[idx].absVal = clean;
+      const preview = document.getElementById('qWon_' + idx);
+      if (preview) {
+        const signed = clean * quickCfgDraft[idx].sign;
+        const won = Math.round(signed * 10000);
+        const prefix = won > 0 ? '+' : '';
+        preview.textContent = '= ' + prefix + won.toLocaleString('ko-KR') + '원';
+        preview.classList.toggle('plus', signed > 0);
+      }
+    }
+
+    function updateQuickDraftGroup(idx, grp) {
+      if (quickCfgDraft[idx]) quickCfgDraft[idx].group = grp;
+    }
+
+    function moveQuickDraft(idx, delta) {
+      const target = idx + delta;
+      if (target < 0 || target >= quickCfgDraft.length) return;
+      const tmp = quickCfgDraft[idx];
+      quickCfgDraft[idx] = quickCfgDraft[target];
+      quickCfgDraft[target] = tmp;
+      renderCfgTab();
+    }
+
+    function deleteQuickDraft(idx) {
+      quickCfgDraft.splice(idx, 1);
+      renderCfgTab();
+    }
+
+    function addQuickDraftRow() {
+      quickCfgDraft.push({
+        id: 'q_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        label: '',
+        sign: -1,
+        absVal: 5,
+        group: ''
+      });
+      renderCfgTab();
+    }
+
+    function handleQuickResetClick() {
+      if (!quickResetArmed) {
+        quickResetArmed = true;
+        renderCfgTab();
+        return;
+      }
+      quickCfgDraft = createDefaultQuickAdjs().map(function (p) {
+        return {
+          id: p.id,
+          label: p.label,
+          sign: p.amount < 0 ? -1 : 1,
+          absVal: Math.abs(p.amount),
+          group: p.group || ''
+        };
+      });
+      quickResetArmed = false;
+      renderCfgTab();
+      showToast('기본 4종이 불러와졌습니다. 저장하기를 눌러 확정해 주세요.');
+    }
+
+    function saveQuickAdjs() {
+      const nextList = [];
+      for (let i = 0; i < quickCfgDraft.length; i++) {
+        const row = quickCfgDraft[i];
+        const label = String(row.label || '').trim();
+        const absVal = round1(Math.abs(Number(row.absVal) || 0));
+        if (!label) {
+          showToast((i + 1) + '번째 항목의 이름을 입력해 주세요');
+          return;
+        }
+        if (!(absVal > 0)) {
+          showToast('\'' + label + '\' 금액을 0보다 크게 입력해 주세요');
+          return;
+        }
+        nextList.push({
+          id: row.id || ('q_' + Date.now() + '_' + i),
+          label: label,
+          amount: round1(absVal * (row.sign > 0 ? 1 : -1)),
+          group: row.group || ''
+        });
+      }
+
+      ownerCfg.quickAdjs = nextList;
+      const validIds = {};
+      nextList.forEach(function (p) { validIds[p.id] = true; });
+      appState.quickAdjIds = appState.quickAdjIds.filter(function (id) { return !!validIds[id]; });
+
+      saveOwnerCfg();
+      renderQuickAdjs();
+      renderTotals();
+      rebuildReplyText(true);
+      showToast('출장·할인 목록이 저장되었습니다');
+    }
+
     function renderCfgTab() {
       const body = document.getElementById('cfgTabBody');
       const tab = appState.cfgTab;
+
+      if (tab === 'quick') {
+        let html = '<div class="cfg-note">STEP 2의 원터치 출장비·할인 버튼을 자유롭게 추가·수정·삭제할 수 있습니다. 같은 택일 그룹으로 묶으면 버튼 중 1개만 선택됩니다.</div>';
+
+        quickCfgDraft.forEach(function (row, idx) {
+          const signed = round1((Number(row.absVal) || 0) * (row.sign > 0 ? 1 : -1));
+          const won = Math.round(signed * 10000);
+          const wonStr = '= ' + (won > 0 ? '+' : '') + won.toLocaleString('ko-KR') + '원';
+          html += '<div class="quick-cfg-card">' +
+            '<div class="quick-cfg-top">' +
+            '<input class="text-input" type="text" placeholder="버튼 이름 (예: 5바닥패키지 할인)" value="' + escapeHtml(row.label) + '" oninput="updateQuickDraftLabel(' + idx + ', this.value)" />' +
+            '<button type="button" class="quick-move-btn" onclick="moveQuickDraft(' + idx + ', -1)"' + (idx === 0 ? ' disabled' : '') + '>▲</button>' +
+            '<button type="button" class="quick-move-btn" onclick="moveQuickDraft(' + idx + ', 1)"' + (idx === quickCfgDraft.length - 1 ? ' disabled' : '') + '>▼</button>' +
+            '<button type="button" class="quick-del-btn" onclick="deleteQuickDraft(' + idx + ')">삭제</button>' +
+            '</div>' +
+            '<div class="quick-cfg-bottom">' +
+            '<div class="sign-toggle">' +
+            '<button type="button" class="sign-btn' + (row.sign < 0 ? ' active-minus' : '') + '" onclick="updateQuickDraftSign(' + idx + ', -1)">할인(-)</button>' +
+            '<button type="button" class="sign-btn' + (row.sign > 0 ? ' active-plus' : '') + '" onclick="updateQuickDraftSign(' + idx + ', 1)">추가(+)</button>' +
+            '</div>' +
+            '<div class="env-cfg-input-box">' +
+            '<input class="env-cfg-input" type="number" inputmode="decimal" step="0.5" min="0" value="' + row.absVal + '" oninput="updateQuickDraftVal(' + idx + ', this.value)" />' +
+            '<span style="font-size:12px; font-weight:700; color:var(--text-sub);">만원</span>' +
+            '</div>' +
+            '<select class="quick-grp-select" onchange="updateQuickDraftGroup(' + idx + ', this.value)">' +
+            '<option value=""' + (row.group === '' ? ' selected' : '') + '>중복 허용</option>' +
+            '<option value="bundle"' + (row.group === 'bundle' ? ' selected' : '') + '>할인 택일</option>' +
+            '<option value="travel"' + (row.group === 'travel' ? ' selected' : '') + '>출장비 택일</option>' +
+            '<option value="pkg"' + (row.group === 'pkg' ? ' selected' : '') + '>패키지 택일</option>' +
+            '</select>' +
+            '<span id="qWon_' + idx + '" class="quick-won-preview' + (signed > 0 ? ' plus' : '') + '">' + wonStr + '</span>' +
+            '</div>' +
+            '</div>';
+        });
+
+        html += '<button type="button" class="quick-add-row-btn" onclick="addQuickDraftRow()">+ 새 원터치 항목 추가</button>';
+        html += '<button type="button" class="cfg-save-btn" onclick="saveQuickAdjs()">출장·할인 목록 저장하기</button>';
+        html += '<button type="button" class="quick-reset-btn' + (quickResetArmed ? ' armed' : '') + '" onclick="handleQuickResetClick()">' +
+          (quickResetArmed ? '한 번 더 누르면 기본 4종으로 복원됩니다' : '기본 4종으로 초기화') +
+          '</button>';
+
+        body.innerHTML = html;
+        return;
+      }
 
       if (tab === 'env') {
         let html = '<div class="cfg-note">5가지 거주 환경별 추가 금액을 만원 단위로 입력합니다 (예: 50,000원은 5, 30,000원은 3). 고객이 선택한 거주 상태에 맞춰 자동으로 반영됩니다.</div>';
@@ -2639,12 +3142,12 @@
           const won = Math.round(val * 10000);
           html += '<div class="env-cfg-row">' +
             '<div class="env-cfg-info">' +
-              '<div class="env-cfg-name">' + escapeHtml(eDef.fullName) + '</div>' +
-              '<div class="env-cfg-won" id="envWon_' + eDef.id + '">= ' + won.toLocaleString('ko-KR') + '원</div>' +
+            '<div class="env-cfg-name">' + escapeHtml(eDef.fullName) + '</div>' +
+            '<div class="env-cfg-won" id="envWon_' + eDef.id + '">= ' + won.toLocaleString('ko-KR') + '원</div>' +
             '</div>' +
             '<div class="env-cfg-input-box">' +
-              '<input class="env-cfg-input" data-envid="' + eDef.id + '" type="number" step="0.5" value="' + val + '" oninput="updateEnvPreviewWon(\'' + eDef.id + '\', this.value)" />' +
-              '<span style="font-size:12px; font-weight:700; color:var(--text-sub);">만원</span>' +
+            '<input class="env-cfg-input" data-envid="' + eDef.id + '" type="number" inputmode="decimal" step="0.5" value="' + val + '" oninput="updateEnvPreviewWon(\'' + eDef.id + '\', this.value)" />' +
+            '<span style="font-size:12px; font-weight:700; color:var(--text-sub);">만원</span>' +
             '</div>' +
             '</div>';
         });
@@ -2652,15 +3155,15 @@
         html += '<div class="sec-box" style="margin-top:10px;">' +
           '<div class="sec-title">중복 선택 시 계산 방식 (예: 구축 + 거주 중)</div>' +
           '<div class="seg-row">' +
-            '<button type="button" class="seg-btn' + (ownerCfg.envDupMode === 'sum' ? ' active' : '') + '" onclick="setCfgEnvRule(\'envDupMode\', \'sum\')">체크된 환경 모두 합산</button>' +
-            '<button type="button" class="seg-btn' + (ownerCfg.envDupMode === 'max' ? ' active' : '') + '" onclick="setCfgEnvRule(\'envDupMode\', \'max\')">가장 큰 금액 1개만 적용</button>' +
+          '<button type="button" class="seg-btn' + (ownerCfg.envDupMode === 'sum' ? ' active' : '') + '" onclick="setCfgEnvRule(\'envDupMode\', \'sum\')">체크된 환경 모두 합산</button>' +
+          '<button type="button" class="seg-btn' + (ownerCfg.envDupMode === 'max' ? ' active' : '') + '" onclick="setCfgEnvRule(\'envDupMode\', \'max\')">가장 큰 금액 1개만 적용</button>' +
           '</div>' +
           '<div class="sec-title" style="margin-top:10px;">추가금 적용 기준</div>' +
           '<div class="seg-row">' +
-            '<button type="button" class="seg-btn' + (ownerCfg.envScope === 'once' ? ' active' : '') + '" onclick="setCfgEnvRule(\'envScope\', \'once\')">전체 견적에 1회 합산</button>' +
-            '<button type="button" class="seg-btn' + (ownerCfg.envScope === 'per_service' ? ' active' : '') + '" onclick="setCfgEnvRule(\'envScope\', \'per_service\')">시공 품목 수마다 적용</button>' +
+          '<button type="button" class="seg-btn' + (ownerCfg.envScope === 'once' ? ' active' : '') + '" onclick="setCfgEnvRule(\'envScope\', \'once\')">전체 견적에 1회 합산</button>' +
+          '<button type="button" class="seg-btn' + (ownerCfg.envScope === 'per_service' ? ' active' : '') + '" onclick="setCfgEnvRule(\'envScope\', \'per_service\')">시공 품목 수마다 적용</button>' +
           '</div>' +
-        '</div>';
+          '</div>';
 
         html += '<button type="button" class="cfg-save-btn" onclick="saveEnvPrices()">거주 환경 금액 저장하기</button>';
         body.innerHTML = html;
@@ -2675,12 +3178,12 @@
           const won = Math.round(val * 10000);
           html += '<div class="env-cfg-row">' +
             '<div class="env-cfg-info">' +
-              '<div class="env-cfg-name">' + escapeHtml(pDef.fullName) + '</div>' +
-              '<div class="env-cfg-won" id="pyWon_' + pDef.id + '">= ' + won.toLocaleString('ko-KR') + '원</div>' +
+            '<div class="env-cfg-name">' + escapeHtml(pDef.fullName) + '</div>' +
+            '<div class="env-cfg-won" id="pyWon_' + pDef.id + '">= ' + won.toLocaleString('ko-KR') + '원</div>' +
             '</div>' +
             '<div class="env-cfg-input-box">' +
-              '<input class="env-cfg-input" data-pyid="' + pDef.id + '" type="number" step="0.5" value="' + val + '" oninput="updatePyeongPreviewWon(\'' + pDef.id + '\', this.value)" />' +
-              '<span style="font-size:12px; font-weight:700; color:var(--text-sub);">만원</span>' +
+            '<input class="env-cfg-input" data-pyid="' + pDef.id + '" type="number" inputmode="decimal" step="0.5" value="' + val + '" oninput="updatePyeongPreviewWon(\'' + pDef.id + '\', this.value)" />' +
+            '<span style="font-size:12px; font-weight:700; color:var(--text-sub);">만원</span>' +
             '</div>' +
             '</div>';
         });
@@ -2688,10 +3191,10 @@
         html += '<div class="sec-box" style="margin-top:10px;">' +
           '<div class="sec-title">평수별 추가금 적용 기준</div>' +
           '<div class="seg-row">' +
-            '<button type="button" class="seg-btn' + (ownerCfg.pyeongScope === 'once' ? ' active' : '') + '" onclick="setCfgEnvRule(\'pyeongScope\', \'once\')">전체 견적에 1회 합산</button>' +
-            '<button type="button" class="seg-btn' + (ownerCfg.pyeongScope === 'per_service' ? ' active' : '') + '" onclick="setCfgEnvRule(\'pyeongScope\', \'per_service\')">시공 품목 수마다 적용</button>' +
+          '<button type="button" class="seg-btn' + (ownerCfg.pyeongScope === 'once' ? ' active' : '') + '" onclick="setCfgEnvRule(\'pyeongScope\', \'once\')">전체 견적에 1회 합산</button>' +
+          '<button type="button" class="seg-btn' + (ownerCfg.pyeongScope === 'per_service' ? ' active' : '') + '" onclick="setCfgEnvRule(\'pyeongScope\', \'per_service\')">시공 품목 수마다 적용</button>' +
           '</div>' +
-        '</div>';
+          '</div>';
 
         html += '<button type="button" class="cfg-save-btn" onclick="savePyeongPrices()">평수별 금액 저장하기</button>';
         body.innerHTML = html;
@@ -2701,21 +3204,21 @@
       if (tab === 'security') {
         body.innerHTML = '' +
           '<div class="sec-box">' +
-            '<div class="sec-title">8자리 비밀번호 변경</div>' +
-            '<input id="pwCur" class="sec-field" type="password" maxlength="8" inputmode="numeric" placeholder="현재 8자리 비밀번호 입력" />' +
-            '<input id="pwNew1" class="sec-field" type="password" maxlength="8" inputmode="numeric" placeholder="새 8자리 비밀번호" />' +
-            '<input id="pwNew2" class="sec-field" type="password" maxlength="8" inputmode="numeric" placeholder="새 8자리 비밀번호 확인" />' +
-            '<button type="button" class="cfg-save-btn" style="margin-top:4px;" onclick="changePassword()">비밀번호 변경 저장</button>' +
+          '<div class="sec-title">8자리 비밀번호 변경</div>' +
+          '<input id="pwCur" class="sec-field" type="password" maxlength="8" inputmode="numeric" placeholder="현재 8자리 비밀번호 입력" />' +
+          '<input id="pwNew1" class="sec-field" type="password" maxlength="8" inputmode="numeric" placeholder="새 8자리 비밀번호" />' +
+          '<input id="pwNew2" class="sec-field" type="password" maxlength="8" inputmode="numeric" placeholder="새 8자리 비밀번호 확인" />' +
+          '<button type="button" class="cfg-save-btn" style="margin-top:4px;" onclick="changePassword()">비밀번호 변경 저장</button>' +
           '</div>' +
           '<div class="sec-box">' +
-            '<div class="sec-title">단가표 및 설정 백업 / 복원</div>' +
-            '<div class="cfg-note">입력해 둔 단가표, 거주 환경·평수별 금액, 비밀번호를 파일로 저장해 두면 폰을 바꾸거나 PC에서 쓸 때 1초 만에 그대로 복원할 수 있습니다.</div>' +
-            '<div class="sec-btn-row">' +
-              '<button type="button" class="mini-btn" style="padding:11px;" onclick="exportCfgBackup()">백업 파일 저장</button>' +
-              '<label class="mini-btn" style="padding:11px; text-align:center; cursor:pointer;">백업 파일 복원' +
-                '<input type="file" accept="application/json" style="display:none;" onchange="importCfgBackup(event)" />' +
-              '</label>' +
-            '</div>' +
+          '<div class="sec-title">단가표 및 설정 백업 / 복원</div>' +
+          '<div class="cfg-note">입력해 둔 단가표, 거주 환경·평수별 금액, 출장·할인 목록, 비밀번호를 파일로 저장해 두면 폰을 바꾸거나 PC에서 쓸 때 1초 만에 그대로 복원할 수 있습니다.</div>' +
+          '<div class="sec-btn-row">' +
+          '<button type="button" class="mini-btn" style="padding:11px;" onclick="exportCfgBackup()">백업 파일 저장</button>' +
+          '<label class="mini-btn" style="padding:11px; text-align:center; cursor:pointer;">백업 파일 복원' +
+          '<input type="file" accept="application/json" style="display:none;" onchange="importCfgBackup(event)" />' +
+          '</label>' +
+          '</div>' +
           '</div>';
         return;
       }
@@ -2744,8 +3247,8 @@
           html += '<div class="cfg-mat-field">' +
             '<label class="cfg-mat-label">무펄 · 펄 동일 단가</label>' +
             '<div class="cfg-mat-input-line">' +
-              '<input class="cfg-mat-input" data-r="' + rIdx + '" data-m="0" type="number" step="0.5" min="0" value="' + val + '" />' +
-              '<span style="font-size:11px; color:var(--text-muted); font-weight:700;">만원</span>' +
+            '<input class="cfg-mat-input" data-r="' + rIdx + '" data-m="0" type="number" inputmode="decimal" step="0.5" min="0" value="' + val + '" />' +
+            '<span style="font-size:11px; color:var(--text-muted); font-weight:700;">만원</span>' +
             '</div>' +
             '</div>';
         } else {
@@ -2754,8 +3257,8 @@
             html += '<div class="cfg-mat-field">' +
               '<label class="cfg-mat-label">' + escapeHtml(matObj.label) + '</label>' +
               '<div class="cfg-mat-input-line">' +
-                '<input class="cfg-mat-input" data-r="' + rIdx + '" data-m="' + mIdx + '" type="number" step="0.5" min="0" value="' + val + '" />' +
-                '<span style="font-size:11px; color:var(--text-muted); font-weight:700;">만</span>' +
+              '<input class="cfg-mat-input" data-r="' + rIdx + '" data-m="' + mIdx + '" type="number" inputmode="decimal" step="0.5" min="0" value="' + val + '" />' +
+              '<span style="font-size:11px; color:var(--text-muted); font-weight:700;">만</span>' +
               '</div>' +
               '</div>';
           });
@@ -2873,9 +3376,11 @@
           if (localStorage.getItem(AUTH_STORAGE_KEY)) {
             localStorage.setItem(AUTH_STORAGE_KEY, ownerCfg.pw);
           }
+          if (appState.cfgTab === 'quick') initQuickDraft();
           renderCfgTab();
           renderEnvButtons();
           renderPyeongButtons();
+          renderQuickAdjs();
           if (appState.items.length > 0) reapplyPriceTable();
           else { renderTotals(); rebuildReplyText(true); }
           showToast('단가표와 설정이 복원되었습니다');
